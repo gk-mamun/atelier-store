@@ -20,7 +20,7 @@ Package manager is npm (`package-lock.json`). Run `npm install` first.
 
 There is no test framework or test script yet, so there is no way to run a single test.
 
-Environment: copy `.env.example` to `.env.local` and set `DATABASE_URL` (Neon). `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` are optional: until both are set, `auth` is null and `/api/auth/*` returns 503. `drizzle.config.ts` loads `.env.local` and `.env`.
+Environment: copy `.env.example` to `.env.local` and set `DATABASE_URL` (Neon). `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` are optional: until both are set, `auth` is null and `/api/auth/*` returns 503. A secret that is set must come from `openssl rand -hex 32`; anything else stops the app. `drizzle.config.ts` loads `.env.local` and `.env`.
 
 ## Architecture
 
