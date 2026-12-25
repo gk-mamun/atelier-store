@@ -1,0 +1,98 @@
+/*
+ * Tokens.
+ *
+ * :root holds the values that change by breakpoint or by tone.
+ * @theme exposes them to Tailwind (bg-canvas, text-ink-muted, px-gutter, ...).
+ *
+ * Tailwind's default colors, text sizes, radii and shadows are switched off, so
+ * only the values below exist. Spacing (4px base) and breakpoints are Tailwind's.
+ */
+
+:root {
+  /* Color: an achromatic interface, so photography carries the color. */
+  --canvas: #ffffff;
+  --surface: #f6f5f3;
+  --ink: #0b0b0b;
+  --ink-muted: #6b6b6b;
+  --line: #dededc;
+  --line-strong: #767676;
+  --danger: #b3261e;
+
+  /* Layout rhythm */
+  --gutter: 1rem;
+  --grid-gap: 1rem;
+  --section: 4rem;
+  --header-height: 4rem;
+
+  @variant md {
+    --gutter: 2rem;
+    --grid-gap: 1.5rem;
+    --section: 5rem;
+    --header-height: 4.5rem;
+  }
+
+  @variant lg {
+    --gutter: 4rem;
+    --grid-gap: 2.5rem;
+    --section: 6rem;
+  }
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-albert-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --spacing-gutter: var(--gutter);
+  --spacing-grid: var(--grid-gap);
+  --spacing-section: var(--section);
+  --spacing-header: var(--header-height);
+}
+
+@theme {
+  /* Type: a short scale. Case, weight and space do most of the work. */
+  --text-*: initial;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-heading: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-heading--line-height: 1.25;
+  --text-display: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --text-display--line-height: 1.15;
+
+  --tracking-caps: 0.05em;
+
+  /* Shape: near-square corners. Only overlays may cast a shadow. */
+  --radius-*: initial;
+  --radius-control: 2px;
+  --radius-full: 9999px;
+  --shadow-*: initial;
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.1);
+
+  /* Containers */
+  --container-page: 120rem;
+  --container-narrow: 60rem;
+  --container-prose: 40rem;
+  --container-panel: 37.5rem;
+
+  /* Image ratios */
+  --aspect-product: 3 / 4;
+  --aspect-hero: 2 / 3;
+  --aspect-hero-wide: 16 / 9;
+
+  /* Motion */
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}

@@ -1,0 +1,215 @@
+/* Type styles, buttons, links, fields and media. */
+
+/* --- Type --- */
+
+@utility type-display {
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  font-weight: 400;
+}
+
+@utility type-heading {
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+@utility type-title {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+@utility type-body {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: 300;
+}
+
+@utility type-caption {
+  font-size: var(--text-micro);
+  line-height: var(--text-micro--line-height);
+  font-weight: 500;
+}
+
+@utility type-label {
+  font-size: var(--text-micro);
+  line-height: var(--text-micro--line-height);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+}
+
+/* --- Buttons: `btn` plus one variant --- */
+
+@utility btn {
+  @apply type-label;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: --spacing(2);
+  min-height: --spacing(12);
+  padding: --spacing(2) --spacing(6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  text-align: center;
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--default-transition-duration);
+  transition-timing-function: var(--default-transition-timing-function);
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}
+
+/* Solid. Inverts to an outline on hover. */
+@utility btn-primary {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--canvas);
+
+  @variant hover {
+    background-color: var(--canvas);
+    color: var(--ink);
+  }
+}
+
+/* Outline. Fills on hover. */
+@utility btn-secondary {
+  border-color: var(--ink);
+  background-color: transparent;
+  color: var(--ink);
+
+  @variant hover {
+    background-color: var(--ink);
+    color: var(--canvas);
+  }
+}
+
+/* Icon-only, for the header and panels. Always give it an aria-label. */
+@utility btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: --spacing(11);
+  height: --spacing(11);
+  border-radius: var(--radius-full);
+  color: inherit;
+  transition-property: opacity;
+  transition-duration: var(--default-transition-duration);
+
+  @variant hover {
+    opacity: 0.6;
+  }
+}
+
+/* --- Links --- */
+
+/* Underlined at rest: calls to action and footer links. */
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition-property: text-decoration-color;
+  transition-duration: var(--default-transition-duration);
+
+  @variant hover {
+    text-decoration-color: transparent;
+  }
+}
+
+/* Underlined on hover only: navigation and product names. */
+@utility link-quiet {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition-property: text-decoration-color;
+  transition-duration: var(--default-transition-duration);
+
+  @variant hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* --- Field: a single bottom rule. 16px text stops iOS zooming on focus. --- */
+
+@utility field {
+  @apply type-body;
+  width: 100%;
+  min-height: --spacing(12);
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--ink);
+
+  &::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-bottom-color: var(--ink);
+    box-shadow: 0 1px 0 var(--ink);
+  }
+
+  &[aria-invalid="true"] {
+    border-bottom-color: var(--danger);
+  }
+}
+
+/* --- Media: `media` plus one ratio. Images fill the frame. --- */
+
+@utility media {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface);
+
+  & > :is(img, video) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Cut-out product shot: shown whole, on the page background. */
+@utility media-product {
+  aspect-ratio: var(--aspect-product);
+  background-color: var(--canvas);
+
+  & > img {
+    object-fit: contain;
+  }
+}
+
+/* Portrait on small screens, widescreen from md. */
+@utility media-hero {
+  aspect-ratio: var(--aspect-hero);
+
+  @variant md {
+    aspect-ratio: var(--aspect-hero-wide);
+  }
+}
+
+/* Copy and actions at the bottom center of an image, over a soft scrim. */
+@utility media-overlay {
+  @apply tone-inverse;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: --spacing(4);
+  padding: var(--gutter);
+  padding-bottom: --spacing(10);
+  background-image: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent 50%);
+  text-align: center;
+}
